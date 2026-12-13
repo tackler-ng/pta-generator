@@ -7,7 +7,7 @@ hyperfine \
     --warmup 3 \
     --runs 5 \
     --command-name "set: $set_size - tackler"    "tackler --config $data_path/comm/set-$set_size-single.toml" \
-    --command-name "set: $set_size - rustledger" "rledger report $data_path/comm/set-$set_size-single/txns/$set_size.beancount  balances" \
+    --command-name "set: $set_size - rustledger" "rledger report --no-cache $data_path/comm/set-$set_size-single/txns/$set_size.beancount  balances" \
     --command-name "set: $set_size - ledger"     "ledger  -f $data_path/comm/set-$set_size-single/txns/$set_size.journal balance" \
     --command-name "set: $set_size - hledger"    "hledger -f $data_path/comm/set-$set_size-single/txns/$set_size.journal balance"
 

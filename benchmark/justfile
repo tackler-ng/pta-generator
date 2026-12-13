@@ -48,7 +48,7 @@ bench SET_SIZE:
     @echo
 
     tool={{rustledger}}; {{time_var}} \
-        {{rustledger}} 'report' "{{data_path}}/comm/set-{{SET_SIZE}}-single/txns/{{SET_SIZE}}.beancount"  'balances' >/dev/null
+        {{rustledger}} 'report' --no-cache "{{data_path}}/comm/set-{{SET_SIZE}}-single/txns/{{SET_SIZE}}.beancount"  'balances' >/dev/null
     @echo
 
     tool={{ledger}}; {{time_var}} \
