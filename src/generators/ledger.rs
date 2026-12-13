@@ -1,5 +1,5 @@
 /*
- * PTA-Generator 2025
+ * PTA-Generator 2025-2026
  * SPDX-License-Identifier: Apache-2.0
  */
 use crate::generators::{
@@ -7,7 +7,7 @@ use crate::generators::{
     TxnAccComm, commodity_name,
 };
 use crate::setup::SetSize;
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use std::collections::BTreeSet;
 use std::error::Error;
 use std::fmt::Write;
@@ -15,7 +15,11 @@ use std::fmt::Write;
 pub struct Ledger;
 
 impl PlainTxnGenerator for Ledger {
-    fn plain_txn(set: &SetSize, ts_tz: &Zoned, index: u32) -> Result<String, Box<dyn Error>> {
+    fn plain_txn(
+        set: &SetSize,
+        ts_tz: &ZonedDateTime,
+        index: u32,
+    ) -> Result<String, Box<dyn Error>> {
         let y = ts_tz.year();
         let m = ts_tz.month();
         let d = ts_tz.day();
@@ -62,7 +66,7 @@ impl ChartOfCommGenerator for Ledger {
 impl CommodityTxnGenerator for Ledger {
     fn commodity_txn(
         set: &SetSize,
-        ts_tz: &Zoned,
+        ts_tz: &ZonedDateTime,
         index: u32,
     ) -> Result<(String, TxnAccComm), Box<dyn Error>> {
         let y = ts_tz.year();
@@ -108,8 +112,7 @@ mod tests {
     #[test]
     fn test_plain() {
         let ts: Timestamp = "2024-12-31T23:58:00Z".parse().unwrap(/*:test:*/);
-        let txn =
-            Ledger::plain_txn(&SetSize::Sz1e3, &ts.to_zoned(TimeZone::UTC), 999).unwrap(/*:test:*/);
+        let txn = Ledger::plain_txn(&SetSize::Sz1e3, &ts.to_zoned_datetime(TimeZone::UTC), 999).unwrap(/*:test:*/);
         let txn_str = "2024/12/31 (#0000999) 1E3 txn-999
   e:ey2024:em12:ed31  31.0000001
   a:ay2024:am12
@@ -121,7 +124,7 @@ mod tests {
     #[test]
     fn test_commodity() {
         let ts: Timestamp = "2024-12-31T23:58:00Z".parse().unwrap(/*:test:*/);
-        let txn = Ledger::commodity_txn(&SetSize::Sz1e3, &ts.to_zoned(TimeZone::UTC), 999).unwrap(/*:test:*/);
+        let txn = Ledger::commodity_txn(&SetSize::Sz1e3, &ts.to_zoned_datetime(TimeZone::UTC), 999).unwrap(/*:test:*/);
         let txn_str = "2024/12/31 (#0000999) 1E3 txn-999
   Expenses:Ey2024:Em12:Ed31  31.0000001 EUR
   Assets:Ay2024:Am12

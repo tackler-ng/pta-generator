@@ -1,9 +1,9 @@
 /*
- * PTA-Generator 2025
+ * PTA-Generator 2025-2026
  * SPDX-License-Identifier: Apache-2.0
  */
 
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use jiff::fmt::strtime;
 use std::error::Error;
 use std::fmt::Display;
@@ -266,7 +266,7 @@ impl JournalSetup {
     /// - tackler:  path/set-1e3-txn/YYYY/MM/DD/YYYYMMDDTHHMMSS-IDX.txn
     /// - ledger: Not supported
     /// - beancount: Not supported
-    pub fn journal_path(&mut self, ts: &Zoned, idx: u32) -> (PathBuf, PathBuf) {
+    pub fn journal_path(&mut self, ts: &ZonedDateTime, idx: u32) -> (PathBuf, PathBuf) {
         match self.shard_type {
             ShardType::Single => {
                 let journal = match self.flavor {

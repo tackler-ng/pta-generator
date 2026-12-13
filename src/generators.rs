@@ -1,9 +1,9 @@
 /*
- * PTA-Generator 2025
+ * PTA-Generator 2025-2026
  * SPDX-License-Identifier: Apache-2.0
  */
 use crate::setup::SetSize;
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use std::collections::BTreeSet;
 use std::error::Error;
 
@@ -17,7 +17,7 @@ pub struct TxnAccComm {
 }
 
 /// Get commodity name based on day
-pub fn commodity_name(ts: &Zoned) -> &'static str {
+pub fn commodity_name(ts: &ZonedDateTime) -> &'static str {
     #[rustfmt::skip]
     let comm_names = vec![
         "CAA", "CAB", "CAC", "CAD", "CAE",
@@ -45,21 +45,21 @@ pub trait ChartOfCommGenerator {
 pub trait AuditTxnGenerator: ChartOfAccGenerator {
     fn audit_txn(
         set: &SetSize,
-        ts: &Zoned,
+        ts: &ZonedDateTime,
         index: u32,
     ) -> Result<(String, TxnAccComm), Box<dyn Error>>;
 }
 
 /// Plain txn, no extra
 pub trait PlainTxnGenerator {
-    fn plain_txn(set: &SetSize, ts: &Zoned, index: u32) -> Result<String, Box<dyn Error>>;
+    fn plain_txn(set: &SetSize, ts: &ZonedDateTime, index: u32) -> Result<String, Box<dyn Error>>;
 }
 
 /// Transactions with commodities, Charts of accounts and commodities
 pub trait CommodityTxnGenerator: ChartOfAccGenerator + ChartOfCommGenerator {
     fn commodity_txn(
         set: &SetSize,
-        ts: &Zoned,
+        ts: &ZonedDateTime,
         index: u32,
     ) -> Result<(String, TxnAccComm), Box<dyn Error>>;
 }
@@ -73,12 +73,12 @@ mod tests {
     #[test]
     fn test_commodity() {
         let ts: Timestamp = "2024-12-01T23:58:00Z".parse().unwrap();
-        assert_eq!(commodity_name(&ts.to_zoned(TimeZone::UTC)), "CAA");
+        assert_eq!(commodity_name(&ts.to_zoned_datetime(TimeZone::UTC)), "CAA");
 
         let ts: Timestamp = "2024-12-15T23:58:00Z".parse().unwrap();
-        assert_eq!(commodity_name(&ts.to_zoned(TimeZone::UTC)), "CCE");
+        assert_eq!(commodity_name(&ts.to_zoned_datetime(TimeZone::UTC)), "CCE");
 
         let ts: Timestamp = "2024-12-31T23:58:00Z".parse().unwrap();
-        assert_eq!(commodity_name(&ts.to_zoned(TimeZone::UTC)), "EUR");
+        assert_eq!(commodity_name(&ts.to_zoned_datetime(TimeZone::UTC)), "EUR");
     }
 }

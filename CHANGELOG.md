@@ -16,6 +16,17 @@
 
 * ...
 
+#### Development
+
+Bumbed MSRV to 1.95.0
+
+Updated dependecies:
+
+* jiff: 1.1.0
+* uuid: 1.29.0
+
+
+***
 
 ### PTA-Generator release 26.10.1
 

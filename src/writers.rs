@@ -1,11 +1,11 @@
 /*
- * PTA-Generator 2025
+ * PTA-Generator 2025-2026
  * SPDX-License-Identifier: Apache-2.0
  */
 
 use crate::setup::JournalSetup;
 use crate::setup::{JournalFlavor, SetSize, ShardType};
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use std::cell::RefCell;
 use std::error::Error;
 use std::fs::File;
@@ -60,7 +60,11 @@ impl JournalWriter {
         Ok(Box::new(bw))
     }
 
-    fn journal_writer(&mut self, ts: &Zoned, idx: u32) -> Result<RefWriter, Box<dyn Error>> {
+    fn journal_writer(
+        &mut self,
+        ts: &ZonedDateTime,
+        idx: u32,
+    ) -> Result<RefWriter, Box<dyn Error>> {
         match self.setup.shard_type {
             ShardType::Single => {
                 if let Some(w) = &self.writers[0] {
@@ -97,7 +101,12 @@ impl JournalWriter {
             }
         }
     }
-    pub fn write_txn(&mut self, ts: &Zoned, idx: u32, txn: &str) -> Result<(), Box<dyn Error>> {
+    pub fn write_txn(
+        &mut self,
+        ts: &ZonedDateTime,
+        idx: u32,
+        txn: &str,
+    ) -> Result<(), Box<dyn Error>> {
         let w = self.journal_writer(ts, idx)?;
         Ok(write!(w.borrow_mut(), "{}", txn)?)
     }

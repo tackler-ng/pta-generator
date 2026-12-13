@@ -1,5 +1,5 @@
 /*
- * PTA-Generator 2025
+ * PTA-Generator 2025-2026
  * SPDX-License-Identifier: Apache-2.0
  */
 use crate::generators::{
@@ -8,7 +8,7 @@ use crate::generators::{
 };
 use crate::setup::{JournalSetup, SetSize};
 use crate::txn_uuid::get_txn_uuid;
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use jiff::fmt::strtime;
 use std::collections::BTreeSet;
 use std::error::Error;
@@ -46,7 +46,7 @@ impl ChartOfCommGenerator for Tackler {
 impl AuditTxnGenerator for Tackler {
     fn audit_txn(
         set: &SetSize,
-        ts_tz: &Zoned,
+        ts_tz: &ZonedDateTime,
         index: u32,
     ) -> Result<(String, TxnAccComm), Box<dyn Error>> {
         let ts = ts_tz.timestamp();
@@ -84,7 +84,11 @@ impl AuditTxnGenerator for Tackler {
 }
 
 impl PlainTxnGenerator for Tackler {
-    fn plain_txn(set: &SetSize, ts_tz: &Zoned, index: u32) -> Result<String, Box<dyn Error>> {
+    fn plain_txn(
+        set: &SetSize,
+        ts_tz: &ZonedDateTime,
+        index: u32,
+    ) -> Result<String, Box<dyn Error>> {
         let y = ts_tz.year();
         let m = ts_tz.month();
         let d = ts_tz.day();
@@ -113,7 +117,7 @@ impl PlainTxnGenerator for Tackler {
 impl CommodityTxnGenerator for Tackler {
     fn commodity_txn(
         set: &SetSize,
-        ts_tz: &Zoned,
+        ts_tz: &ZonedDateTime,
         index: u32,
     ) -> Result<(String, TxnAccComm), Box<dyn Error>> {
         let y = ts_tz.year();
@@ -214,7 +218,7 @@ mod tests {
     #[test]
     fn test_audit() {
         let ts: Timestamp = "2024-12-31T23:58:00Z".parse().unwrap(/*:test:*/);
-        let txn = Tackler::audit_txn(&SetSize::Sz1e3, &ts.to_zoned(TimeZone::UTC), 999).unwrap(/*:test:*/);
+        let txn = Tackler::audit_txn(&SetSize::Sz1e3, &ts.to_zoned_datetime(TimeZone::UTC), 999).unwrap(/*:test:*/);
         let txn_str = "2024-12-31T23:58:00+00:00 (#0000999) '1E3 txn-999
   # uuid: 8e43c795-8fb1-552e-9dde-eae36f233676
   e:ey2024:em12:ed31  31.0000001
@@ -227,7 +231,7 @@ mod tests {
     #[test]
     fn test_plain() {
         let ts: Timestamp = "2024-12-31T23:58:00Z".parse().unwrap(/*:test:*/);
-        let txn = Tackler::plain_txn(&SetSize::Sz1e3, &ts.to_zoned(TimeZone::UTC), 999).unwrap(/*:test:*/);
+        let txn = Tackler::plain_txn(&SetSize::Sz1e3, &ts.to_zoned_datetime(TimeZone::UTC), 999).unwrap(/*:test:*/);
         let txn_str = "2024-12-31 (#0000999) '1E3 txn-999
   e:ey2024:em12:ed31  31.0000001
   a:ay2024:am12
@@ -239,7 +243,7 @@ mod tests {
     #[test]
     fn test_commodity() {
         let ts: Timestamp = "2024-12-31T23:58:00Z".parse().unwrap(/*:test:*/);
-        let txn = Tackler::commodity_txn(&SetSize::Sz1e3, &ts.to_zoned(TimeZone::UTC), 999).unwrap(/*:test:*/);
+        let txn = Tackler::commodity_txn(&SetSize::Sz1e3, &ts.to_zoned_datetime(TimeZone::UTC), 999).unwrap(/*:test:*/);
         let txn_str = "2024-12-31 (#0000999) '1E3 txn-999
   Expenses:Ey2024:Em12:Ed31  31.0000001 EUR
   Assets:Ay2024:Am12

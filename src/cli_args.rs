@@ -1,12 +1,12 @@
 /*
- * PTA-Generator 2025
+ * PTA-Generator 2025-2026
  * SPDX-License-Identifier: Apache-2.0
  */
 
 use crate::setup::{JournalFlavor, ShardType};
 use clap::builder::PossibleValue;
 use clap::{Parser, Subcommand};
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use jiff::civil::date;
 use jiff::tz::TimeZone;
 use std::path::PathBuf;
@@ -149,15 +149,19 @@ pub(crate) struct GlobalArgs {
 }
 
 impl GlobalArgs {
-    pub fn start_ts(&self) -> Result<Zoned, jiff::Error> {
+    pub fn start_ts(&self) -> Result<ZonedDateTime, jiff::Error> {
         self.start.as_ref().map_or(
-            date(2024, 1, 1).at(0, 0, 0, 0).to_zoned(TimeZone::UTC),
+            date(2024, 1, 1)
+                .at(0, 0, 0, 0)
+                .to_zoned_datetime(TimeZone::UTC),
             |d| d.parse(),
         )
     }
-    pub fn stop_ts(&self) -> Result<Zoned, jiff::Error> {
+    pub fn stop_ts(&self) -> Result<ZonedDateTime, jiff::Error> {
         self.stop.as_ref().map_or(
-            date(2025, 1, 1).at(0, 0, 0, 0).to_zoned(TimeZone::UTC),
+            date(2025, 1, 1)
+                .at(0, 0, 0, 0)
+                .to_zoned_datetime(TimeZone::UTC),
             |d| d.parse(),
         )
     }
