@@ -1,3 +1,4 @@
+#!/bin/sh
 # vim: tabstop=4 shiftwidth=4 softtabstop=4 smarttab expandtab autoindent
 
 data_path=bench_data

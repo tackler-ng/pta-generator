@@ -40,6 +40,7 @@ just install
 cd benchmark
 just generate 1e5
 just bench 1e5
+just hyperfine
 ````
 
 

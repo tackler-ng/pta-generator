@@ -63,6 +63,10 @@ bench SET_SIZE:
         {{bean-query}}       "{{data_path}}/comm/set-{{SET_SIZE}}-single/txns/{{SET_SIZE}}.beancount"  'balances from year = 2024' >/dev/null
     @echo
 
+# Run hyperfine benchmarks
+hyperfine:
+    ./hyperfine.sh
+
 # Report PTA tool versions
 version:
     @{{ptag}} --version
